@@ -4,9 +4,31 @@
 #include <iostream>
 using namespace std;
 
+const int grid_height = 6;
+const int grid_length = 10;
+
 int main()
 {
-    cout << "Hiiii World!\n";
+    string grid[grid_height][grid_length];
+    
+    for (int i = 0; i < grid_height; i++)
+    {
+        for (int j = 0; j < grid_length; j++)
+        {
+            grid[i][j] = "*";
+        }
+    }
+
+    grid[1][2] = "0";
+
+    for (int i = 0; i < grid_height; i++)
+    {
+        for (int j = 0; j < grid_length; j++)
+        {
+            cout << grid[i][j] << " ";
+        }
+        cout << endl;
+    }
 }
 
 // Run program: Ctrl + F5 or Debug > Start Without Debugging menu
