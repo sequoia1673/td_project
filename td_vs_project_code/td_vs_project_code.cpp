@@ -1,16 +1,24 @@
 // td_vs_project_code.cpp : This file contains the 'main' function. Program execution begins and ends there.
 //
 
-#include <iostream>
+#include <iostream> // Pre-processor
+#include <iomanip>  // modify output
+#include <string>   // so string stuff works
+#include <cstdlib>  // needed for random numbers    // don’t forget “srand(time(0));” at the start
+
+#include <conio.h>
+
 using namespace std;
 
 const int grid_height = 6;
 const int grid_length = 10;
+string grid[grid_height][grid_length];
+char input;
+int cursorX = 0;
+int cursorY = 0;
 
-int main()
+void MakeGrid()
 {
-    string grid[grid_height][grid_length];
-    
     for (int i = 0; i < grid_height; i++)
     {
         for (int j = 0; j < grid_length; j++)
@@ -18,9 +26,9 @@ int main()
             grid[i][j] = "*";
         }
     }
-
-    grid[1][2] = "0";
-
+}
+void PrintGrid()
+{
     for (int i = 0; i < grid_height; i++)
     {
         for (int j = 0; j < grid_length; j++)
@@ -29,6 +37,50 @@ int main()
         }
         cout << endl;
     }
+}
+
+int main()
+{
+    MakeGrid();
+    PrintGrid();
+
+    do
+    {
+        input = _getch();               //get input
+        system("cls");                  //clear terminal
+        //cout << input << endl;        //print input
+
+        grid[cursorY][cursorX] = "*";   //clear old cursor on grid
+
+        //convert input to direction and adjust cursor X or Y
+        switch (input)
+        {
+        case 'w':
+            if (cursorY > 0) cursorY--;
+            break;
+
+        case 'a':
+            if (cursorX > 0) cursorX--;
+            break;
+
+        case 's':
+            if (cursorY < grid_height - 1) cursorY++;
+            break;
+
+        case 'd':
+            if (cursorX < grid_length - 1) cursorX++;
+            break;
+
+        default:
+            break;
+        }
+
+        
+        grid[cursorY][cursorX] = "0";     //put new cursor on grid
+
+        PrintGrid();                     //print grid
+    } while (input != ' ');
+    
 }
 
 // Run program: Ctrl + F5 or Debug > Start Without Debugging menu
