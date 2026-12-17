@@ -16,6 +16,7 @@ string grid[grid_height][grid_length];
 char input;
 int cursorX = 0;
 int cursorY = 0;
+bool enableCursor = true;
 
 void MakeGrid()
 {
@@ -29,6 +30,9 @@ void MakeGrid()
 }
 void PrintGrid()
 {
+    if(enableCursor) grid[cursorY][cursorX] = "0";     //put new cursor on grid
+    else             grid[cursorY][cursorX] = "*";
+
     for (int i = 0; i < grid_height; i++)
     {
         for (int j = 0; j < grid_length; j++)
@@ -37,9 +41,11 @@ void PrintGrid()
         }
         cout << endl;
     }
+
+    
 }
 
-int main()
+void RunGame()
 {
     MakeGrid();
     PrintGrid();
@@ -71,16 +77,20 @@ int main()
             if (cursorX < grid_length - 1) cursorX++;
             break;
 
+        case 'e':
+            enableCursor = !enableCursor;
+
         default:
             break;
         }
 
-        
-        grid[cursorY][cursorX] = "0";     //put new cursor on grid
-
-        PrintGrid();                     //print grid
+        PrintGrid();                     //print grid (also adds new cursor)
     } while (input != ' ');
-    
+}
+
+int main()
+{
+    RunGame();
 }
 
 // Run program: Ctrl + F5 or Debug > Start Without Debugging menu
