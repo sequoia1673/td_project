@@ -1,12 +1,14 @@
 // td_vs_project_code.cpp : This file contains the 'main' function. Program execution begins and ends there.
 //
 
-#include <iostream> // Pre-processor
-#include <iomanip>  // modify output
-#include <string>   // so string stuff works
-#include <cstdlib>  // needed for random numbers    // don’t forget “srand(time(0));” at the start
+#include <iostream>     // Pre-processor
+#include <iomanip>      // modify output
+#include <string>       // so string stuff works
+#include <cstdlib>      // needed for random numbers    // don’t forget “srand(time(0));” at the start
 
-#include <conio.h>
+#include <conio.h>      // for the _getch() function which takes character input without needing to wait for an [enter]
+
+#include "tower.cpp"
 
 using namespace std;
 
@@ -17,6 +19,8 @@ char input;
 int cursorX = 0;
 int cursorY = 0;
 bool enableCursor = true;
+
+
 
 void MakeGrid()
 {
@@ -52,13 +56,13 @@ void RunGame()
 
     do
     {
-        input = _getch();               //get input
-        system("cls");                  //clear terminal
-        //cout << input << endl;        //print input
+        input = _getch();               // get input
+        system("cls");                  // clear terminal
+        //cout << input << endl;        // DEBUG: print input
 
-        grid[cursorY][cursorX] = "*";   //clear old cursor on grid
+        grid[cursorY][cursorX] = "*";   // clear old cursor on grid
 
-        //convert input to direction and adjust cursor X or Y
+        // convert input to direction and adjust cursor X or Y
         switch (input)
         {
         case 'w':
@@ -84,13 +88,30 @@ void RunGame()
             break;
         }
 
-        PrintGrid();                     //print grid (also adds new cursor)
+        PrintGrid();                     // print grid (also adds new cursor)
     } while (input != ' ');
+}
+
+void test1()
+{
+    Tower tower1 = Tower(3, 4);
+    tower1.Display();
+    Tower tower2 = Attacker(5, 5);
+    tower2.Display();
+    tower2.TakeDamage();
+    tower2.Display();
+    tower2.TakeDamage();
+    tower2.Display();
+    tower2.TakeDamage();
+    tower2.Display();
 }
 
 int main()
 {
-    RunGame();
+    //RunGame();
+    test1();
+
+    cout << endl << endl << "end" << endl;
 }
 
 // Run program: Ctrl + F5 or Debug > Start Without Debugging menu
