@@ -13,7 +13,7 @@ using namespace std;
 //
 //const string tower_type_strings[] = { "Attacker", "Blocker", "Battery" };
 
-const bool DEBUG_MODE = false;
+const bool TOWER_DEBUG_MODE = false;
 
 class Tower
 {
@@ -38,12 +38,12 @@ public:
 		this->name = name;
 		isBuilt = false;
 
-		if(DEBUG_MODE) cout << "DEBUG || created tower" << endl;
+		if(TOWER_DEBUG_MODE) cout << "DEBUG || created tower" << endl;
 	}
 
 	~Tower()
 	{
-		if (DEBUG_MODE) cout << "DEBUG || deleted " << name << endl;
+		if (TOWER_DEBUG_MODE) cout << "DEBUG || deleted " << name << endl;
 	}
 
 	void Build();
@@ -57,13 +57,15 @@ public:
 
 	void Display()
 	{
-		cout << left << setw(15) << "xCoord "    << xCoord    << endl
-			         << setw(15) << "yCoord "    << yCoord    << endl
-			         << setw(15) << "hp "        << hp        << endl
-			         << setw(15) << "maxhp "     << maxhp     << endl
-		 	         << setw(15) << "buildCost " << buildCost << endl
-			         << setw(15) << "name "      << name      << endl
-			         << setw(15) << "isBuilt "   << isBuilt   << endl
+		const int display_spacing = 15;
+
+		cout << left << setw(display_spacing) << "xCoord "    << xCoord    << endl
+			         << setw(display_spacing) << "yCoord "    << yCoord    << endl
+			         << setw(display_spacing) << "hp "        << hp        << endl
+			         << setw(display_spacing) << "maxhp "     << maxhp     << endl
+		 	         << setw(display_spacing) << "buildCost " << buildCost << endl
+			         << setw(display_spacing) << "name "      << name      << endl
+			         << setw(display_spacing) << "isBuilt "   << isBuilt   << endl
 			         << endl;
 	}
 };
@@ -76,7 +78,7 @@ private:
 public:
 	Attacker(int y, int x) : Tower(y, x, 3, 2, "Attacker")
 	{
-		if (DEBUG_MODE) cout << "DEBUG || created attacker" << endl;
+		if (TOWER_DEBUG_MODE) cout << "DEBUG || created attacker" << endl;
 	}
 
 	void Activate();

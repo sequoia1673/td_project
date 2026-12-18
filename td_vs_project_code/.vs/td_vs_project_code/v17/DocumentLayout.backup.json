@@ -3,12 +3,12 @@
   "WorkspaceRootPath": "D:\\caden\\Repos\\td_project\\td_vs_project_code\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\caden\\Repos\\td_project\\td_vs_project_code\\tower.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:tower.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{68BAC6B9-6CBB-4F7A-8A66-CB62B2C73A79}|td_vs_project_code.vcxproj|D:\\caden\\Repos\\td_project\\td_vs_project_code\\td_vs_project_code.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{68BAC6B9-6CBB-4F7A-8A66-CB62B2C73A79}|td_vs_project_code.vcxproj|solutionrelative:td_vs_project_code.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\caden\\Repos\\td_project\\td_vs_project_code\\tower.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:tower.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\caden\\Downloads\\Champlain\\Season 2.5 (summer)\\S2 - Advanced Programming\\13 - Lab 3\\Lab 3\\Lab 3\\book.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
@@ -30,17 +30,17 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "td_vs_project_code.cpp",
               "DocumentMoniker": "D:\\caden\\Repos\\td_project\\td_vs_project_code\\td_vs_project_code.cpp",
               "RelativeDocumentMoniker": "td_vs_project_code.cpp",
-              "ToolTip": "D:\\caden\\Repos\\td_project\\td_vs_project_code\\td_vs_project_code.cpp",
-              "RelativeToolTip": "td_vs_project_code.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAUAAAAAAAAAA==",
+              "ToolTip": "D:\\caden\\Repos\\td_project\\td_vs_project_code\\td_vs_project_code.cpp*",
+              "RelativeToolTip": "td_vs_project_code.cpp*",
+              "ViewState": "AgIAABoAAAAAAAAAAAAwwC4AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-12-13T18:49:29.49Z",
               "IsPinned": true,
@@ -48,13 +48,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "tower.cpp",
               "DocumentMoniker": "D:\\caden\\Repos\\td_project\\td_vs_project_code\\tower.cpp",
               "RelativeDocumentMoniker": "tower.cpp",
               "ToolTip": "D:\\caden\\Repos\\td_project\\td_vs_project_code\\tower.cpp",
               "RelativeToolTip": "tower.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAdAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-12-17T19:31:18.673Z",
               "IsPinned": true,
@@ -70,8 +70,7 @@
               "RelativeToolTip": "..\\..\\..\\Downloads\\Champlain\\Season 2.5 (summer)\\S2 - Advanced Programming\\Final Project\\Solution Final Project\\Final Project\\Header.h",
               "ViewState": "AgIAADYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-12-17T19:58:23.079Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-17T19:58:23.079Z"
             },
             {
               "$type": "Document",
@@ -83,8 +82,7 @@
               "RelativeToolTip": "..\\..\\..\\Downloads\\Champlain\\Season 2.5 (summer)\\S2 - Advanced Programming\\13 - Lab 3\\Lab 3\\Lab 3\\main.cpp",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAADAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-12-17T19:44:56.216Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-17T19:44:56.216Z"
             },
             {
               "$type": "Document",
@@ -96,8 +94,7 @@
               "RelativeToolTip": "..\\..\\..\\Downloads\\Champlain\\Season 2.5 (summer)\\S2 - Advanced Programming\\13 - Lab 3\\Lab 3\\Lab 3\\book.h",
               "ViewState": "AgIAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-12-17T19:44:07.302Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-17T19:44:07.302Z"
             },
             {
               "$type": "Document",
@@ -109,8 +106,7 @@
               "RelativeToolTip": "..\\..\\..\\Downloads\\Champlain\\Season 2.5 (summer)\\S2 - Advanced Programming\\13 - Lab 3\\Lab 3\\Lab 3\\book.cpp",
               "ViewState": "AgIAABIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-12-17T19:44:30.077Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-17T19:44:30.077Z"
             }
           ]
         }
