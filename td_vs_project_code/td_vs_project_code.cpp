@@ -7,30 +7,36 @@
 #include <cstdlib>      // needed for random numbers    // don’t forget “srand(time(0));” at the start
 
 #include <conio.h>      // for the _getch() function which takes character input without needing to wait for an [enter]
-
 #include "tower.cpp"
 
 using namespace std;
 
-const int grid_height = 10;
+
+const string tower_type_strings[] = { " ", "TOWER", "Attacker", "Blocker", "Battery" };
+
+char input;
+int activeMenu; // 0 = tower menu; 1 = grid
+
+const int grid_height = 6;
 const int grid_length = 10;
 string grid[grid_height][grid_length];
-char input;
 
 int gridCursorX = 0;
 int gridCursorY = 0;
 bool gridCursorActive;
 char gridCursorCharacter;
 
+const int tower_menu_displacement = 1;
+const int tower_menu_max_height = 10;
+int towerMenuHeight;
+int towerInventory[tower_menu_max_height];
+int towerMenu[tower_menu_max_height];
+
 int towerMenuCursorY;
 bool towerMenuCursorActive;
 
-int activeMenu; // 0 = tower menu; 1 = grid
-const int tower_menu_displacement = 1;
-const int tower_menu_height = 3;
-string towerMenu[] = { " ", "TOWERS", "Attacker", "Blocker", "Battery"};
-
 const bool MAIN_DEBUG_MODE = false;
+
 
 void MakeGrid()
 {
@@ -42,9 +48,28 @@ void MakeGrid()
         }
     }
 }
+void InitialTowerInventory() //placeholder
+{
+    for (int i = 0; i < tower_menu_max_height; i++)
+    {
+        towerInventory[i] = 0;
+    }
+    towerInventory[0] = 2;
+    towerInventory[1] = 3;
+    towerInventory[2] = 4;
+    towerMenuHeight = 3;
+}
 void MakeTowerMenu()
 {
-    
+    for (int i = 0; i < tower_menu_max_height; i++)
+    {
+        towerMenu[i] = 0;
+    }
+    towerMenu[tower_menu_displacement] = 1;
+    for (int i = 0; i < tower_menu_max_height; i++)
+    {
+        towerMenu[i + tower_menu_displacement + 1] = towerInventory[i];
+    }
 }
 void PrintGame()
 {
@@ -67,7 +92,8 @@ void PrintGame()
 
         cout << left << setw(print_spacing_after_tower_menu);
 
-        cout << towerMenu[i];
+        cout << tower_type_strings[towerMenu[i]];
+        //cout << towerNames[i];
 
         /*switch (i - tower_menu_displacement)
         {
@@ -106,8 +132,6 @@ void PrintGame()
         //if (activeMenu == 1) cout << "]";
         cout << endl;
     }
-
-    
 }
 
 void EnableTowerMenuCursor()
@@ -115,7 +139,7 @@ void EnableTowerMenuCursor()
     gridCursorActive = true;
     towerMenuCursorActive = true;
     activeMenu = 0;
-    towerMenuCursorY = tower_menu_displacement;
+    towerMenuCursorY = 1;
     gridCursorCharacter = '0';
 }
 void EnableGridCursor()
@@ -130,6 +154,8 @@ void RunGame()
 {
     EnableGridCursor();
     MakeGrid();
+    InitialTowerInventory();
+    MakeTowerMenu();
     PrintGame();
 
     do
@@ -147,7 +173,7 @@ void RunGame()
             switch (activeMenu)
             {
             case 0:
-                if (towerMenuCursorY > tower_menu_displacement) towerMenuCursorY--;
+                if (towerMenuCursorY > 1) towerMenuCursorY--;
                 break;
             case 1:
                 if (gridCursorY > 0) gridCursorY--;
@@ -172,7 +198,7 @@ void RunGame()
             switch (activeMenu)
             {
             case 0:
-                towerMenuCursorY++;
+                if(towerMenuCursorY < towerMenuHeight) towerMenuCursorY++;
                 break;
             case 1:
                 if (gridCursorY < grid_height - 1) gridCursorY++;
@@ -193,9 +219,9 @@ void RunGame()
             }
             break;
 
-        case 'r':
-            gridCursorActive = !gridCursorActive;
-            break;
+        //case 'r':
+        //    gridCursorActive = !gridCursorActive;
+        //    break;
 
         case 'q':
             if (activeMenu == 1) EnableTowerMenuCursor();
@@ -227,6 +253,8 @@ void test1()
 int main()
 {
     RunGame();
+    //InitialTowerInventory();
+    //MakeTowerMenu();
 
     cout << endl << endl << "end" << endl;
 }
