@@ -12,7 +12,8 @@
 using namespace std;
 
 
-const string tower_type_strings[] = { " ", "TOWER", "Attacker", "Blocker", "Battery" };
+const string tower_type_strings[] = { " ", "TOWER", "Attacker", "Shield", "Battery" };
+const string tower_chars[] = { "#", "A", "S", "B" };
 
 char input;
 int activeMenu; // 0 = tower menu; 1 = grid
@@ -32,10 +33,10 @@ int towerMenuHeight;
 int towerInventory[tower_menu_max_height];
 int towerMenu[tower_menu_max_height];
 
-int towerMenuCursorY;
+int towerMenuCursorY = 1;
 bool towerMenuCursorActive;
 
-const bool MAIN_DEBUG_MODE = false;
+const bool MAIN_DEBUG_MODE = true; // "if (MAIN_DEBUG_MODE) "
 
 
 void MakeGrid()
@@ -77,9 +78,6 @@ void PrintGame()
     const int print_spacing_after_tower_menu = 10;
     const int print_spacing_before_grid = 5;
 
-    if (gridCursorActive) grid[gridCursorY][gridCursorX] = gridCursorCharacter;     //put new cursor on grid
-    else                 grid[gridCursorY][gridCursorX] = "*";
-
     for (int i = 0; i < grid_height; i++)
     {
         cout << right << setw(print_spacing_before_tower_menu);
@@ -93,29 +91,6 @@ void PrintGame()
         cout << left << setw(print_spacing_after_tower_menu);
 
         cout << tower_type_strings[towerMenu[i]];
-        //cout << towerNames[i];
-
-        /*switch (i - tower_menu_displacement)
-        {
-        case 0:
-            cout << "TOWERS";
-            break;
-        default:
-            cout << towerMenu[i - tower_menu_displacement];
-            break;*/
-        /*case 1:
-            cout << "Attacker";
-            break;
-        case 2:
-            cout << "Blocker";
-            break;
-        case 3:
-            cout << "Battery";
-            break;
-        default:
-            cout << " ";
-            break;*/
-        //}
 
         if (i - tower_menu_displacement == towerMenuCursorY && towerMenuCursorActive) cout << left << setw(print_spacing_before_grid) << "]";
         else
@@ -127,7 +102,8 @@ void PrintGame()
         //if (activeMenu == 1) cout << "[ ";
         for (int j = 0; j < grid_length; j++)
         {
-            cout << grid[i][j] << " ";
+            if (i == gridCursorY && j == gridCursorX && gridCursorActive) cout << gridCursorCharacter << " ";
+            else cout << grid[i][j] << " ";
         }
         //if (activeMenu == 1) cout << "]";
         cout << endl;
@@ -139,7 +115,7 @@ void EnableTowerMenuCursor()
     gridCursorActive = true;
     towerMenuCursorActive = true;
     activeMenu = 0;
-    towerMenuCursorY = 1;
+    //towerMenuCursorY = 1;
     gridCursorCharacter = '0';
 }
 void EnableGridCursor()
@@ -162,18 +138,21 @@ void RunGame()
     {
         input = _getch();                               // get input
         system("cls");                                  // clear terminal
-        if(MAIN_DEBUG_MODE) cout << input << endl;      // DEBUG: print input
-
-        grid[gridCursorY][gridCursorX] = "*";           // clear old cursor on grid
+        
+        //DEBUGS!
+        if(MAIN_DEBUG_MODE) cout << "input: " << input << endl;                                          // DEBUG: print input
+        if (MAIN_DEBUG_MODE) cout << "towerMenuCursorY: " << towerMenuCursorY << endl;
 
         // convert input to direction and adjust cursor X or Y
         switch (input)
         {
+        case 'H':
         case 'w':
             switch (activeMenu)
             {
             case 0:
                 if (towerMenuCursorY > 1) towerMenuCursorY--;
+                else towerMenuCursorY = towerMenuHeight;
                 break;
             case 1:
                 if (gridCursorY > 0) gridCursorY--;
@@ -183,6 +162,7 @@ void RunGame()
             }
             break;
 
+        case 'K':
         case 'a':
             switch (activeMenu)
             {
@@ -194,11 +174,13 @@ void RunGame()
             }
             break;
 
+        case 'P':
         case 's':
             switch (activeMenu)
             {
             case 0:
-                if(towerMenuCursorY < towerMenuHeight) towerMenuCursorY++;
+                if (towerMenuCursorY < towerMenuHeight) towerMenuCursorY++;
+                else towerMenuCursorY = 1;
                 break;
             case 1:
                 if (gridCursorY < grid_height - 1) gridCursorY++;
@@ -208,6 +190,7 @@ void RunGame()
             }
             break;
 
+        case 'M':
         case 'd':
             switch (activeMenu)
             {
@@ -223,6 +206,12 @@ void RunGame()
         //    gridCursorActive = !gridCursorActive;
         //    break;
 
+        case 'x':
+        case 'e':
+            if (activeMenu == 0 && grid[gridCursorY][gridCursorX] == "*") grid[gridCursorY][gridCursorX] = tower_chars[towerMenuCursorY];
+            //there is no break; here on purpose !!!
+
+        case 'z':
         case 'q':
             if (activeMenu == 1) EnableTowerMenuCursor();
             else if (activeMenu == 0) EnableGridCursor();

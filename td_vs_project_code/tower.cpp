@@ -3,17 +3,9 @@
 
 using namespace std;
 
-//enum TowerType
-//{
-//	UNKNOWN = -1,
-//	ATTACKER,
-//	SHIELD,
-//	BATTERY
-//};
-//
-//const string tower_type_strings[] = { "Attacker", "Blocker", "Battery" };
 
 const bool TOWER_DEBUG_MODE = false;
+
 
 class Tower
 {
@@ -84,13 +76,13 @@ public:
 	void Activate();
 };
 
-class Blocker : public Tower
+class Shield : public Tower
 {
 private:
 	
 
 public:
-	Blocker(int y, int x) : Tower(y, x, 3, 1, "Blocker")
+	Shield(int y, int x) : Tower(y, x, 3, 1, "Shield")
 	{
 
 	}
