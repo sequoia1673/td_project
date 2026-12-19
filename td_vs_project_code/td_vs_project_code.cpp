@@ -139,9 +139,7 @@ void RunGame()
         input = _getch();                               // get input
         system("cls");                                  // clear terminal
         
-        //DEBUGS!
-        if(MAIN_DEBUG_MODE) cout << "input: " << input << endl;                                          // DEBUG: print input
-        if (MAIN_DEBUG_MODE) cout << "towerMenuCursorY: " << towerMenuCursorY << endl;
+        
 
         // convert input to direction and adjust cursor X or Y
         switch (input)
@@ -202,13 +200,16 @@ void RunGame()
             }
             break;
 
-        //case 'r':
-        //    gridCursorActive = !gridCursorActive;
-        //    break;
+        case 'r':
+            gridCursorActive = !gridCursorActive;
+            break;
 
         case 'x':
         case 'e':
-            if (activeMenu == 0 && grid[gridCursorY][gridCursorX] == "*") grid[gridCursorY][gridCursorX] = tower_chars[towerMenuCursorY];
+            if (activeMenu == 0 && grid[gridCursorY][gridCursorX] == "*")
+            {
+                grid[gridCursorY][gridCursorX] = tower_chars[towerMenuCursorY];
+            }
             //there is no break; here on purpose !!!
 
         case 'z':
@@ -222,6 +223,18 @@ void RunGame()
         }
 
         PrintGame();                     // print grid (also adds new cursor)
+        
+
+        //DEBUGS!
+        if (MAIN_DEBUG_MODE)
+        {
+            cout << "input: "            << input            << endl;
+            cout << "gridCursorY: "      << gridCursorY      << endl;
+            cout << "gridCursorX: "      << gridCursorX      << endl;
+            cout << "towerMenuCursorY: " << towerMenuCursorY << endl;
+            cout << "gridCursorActive: " << gridCursorActive << endl;
+        }
+
     } while (input != ' ');
 }
 
