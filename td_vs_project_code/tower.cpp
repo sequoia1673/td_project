@@ -4,9 +4,6 @@
 using namespace std;
 
 
-const int display_spacing = 15;
-
-
 const bool TOWER_DEBUG_MODE = true; // "if(TOWER_DEBUG_MODE) "
 
 
@@ -41,7 +38,7 @@ public:
 		if (TOWER_DEBUG_MODE) cout << "DEBUG || deleted " << name << endl;
 	}
 
-	void BuildProgress();
+	void ProgressBuilding();
 
 	bool TakeDamage()
 	{
@@ -53,10 +50,10 @@ public:
 
 	void Display()
 	{
-		
+		const int display_spacing = 15;
 
-		cout << left << setw(display_spacing) << "xCoord "    << xCoord    << endl
-			         << setw(display_spacing) << "yCoord "    << yCoord    << endl
+		cout << left << setw(display_spacing) << "yCoord "    << yCoord    << endl
+			         << setw(display_spacing) << "xCoord "    << xCoord    << endl
 			         << setw(display_spacing) << "hp "        << hp        << endl
 			         << setw(display_spacing) << "maxhp "     << maxhp     << endl
 		 	         << setw(display_spacing) << "buildCost " << buildCost << endl
@@ -107,6 +104,8 @@ public:
 
 	void Display()
 	{
+		const int display_spacing = 15;
+
 		Tower::Display();
 		cout << left << setw(display_spacing) << "cooldown " << cooldown << endl;
 	}
