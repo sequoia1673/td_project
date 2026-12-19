@@ -8,6 +8,7 @@
 
 #include <conio.h>      // for the _getch() function which takes character input without needing to wait for an [enter]
 #include "tower.cpp"
+#include "enemy.cpp"
 
 using namespace std;
 
