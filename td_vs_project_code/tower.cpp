@@ -4,7 +4,10 @@
 using namespace std;
 
 
-const bool TOWER_DEBUG_MODE = false;
+const int display_spacing = 15;
+
+
+const bool TOWER_DEBUG_MODE = true; // "if(TOWER_DEBUG_MODE) "
 
 
 class Tower
@@ -20,7 +23,7 @@ private:
 
 public:
 	// constructor
-	Tower(int y = 0, int x = 0, int hp = 99, int buildCost = 99, string name = "undefined")
+	Tower(int y = 0, int x = 0, int hp = 99, int buildCost = 0, string name = "undefined")
 	{
 		yCoord = y;
 		xCoord = x;
@@ -38,18 +41,19 @@ public:
 		if (TOWER_DEBUG_MODE) cout << "DEBUG || deleted " << name << endl;
 	}
 
-	void Build();
+	void BuildProgress();
 
-	void TakeDamage()
+	bool TakeDamage()
 	{
 		hp--;
+		return hp <= 0;
 	}
 
 	void Activate() {}
 
 	void Display()
 	{
-		const int display_spacing = 15;
+		
 
 		cout << left << setw(display_spacing) << "xCoord "    << xCoord    << endl
 			         << setw(display_spacing) << "yCoord "    << yCoord    << endl
@@ -57,8 +61,7 @@ public:
 			         << setw(display_spacing) << "maxhp "     << maxhp     << endl
 		 	         << setw(display_spacing) << "buildCost " << buildCost << endl
 			         << setw(display_spacing) << "name "      << name      << endl
-			         << setw(display_spacing) << "isBuilt "   << isBuilt   << endl
-			         << endl;
+			         << setw(display_spacing) << "isBuilt "   << isBuilt   << endl;
 	}
 };
 
@@ -70,7 +73,7 @@ private:
 public:
 	Attacker(int y, int x) : Tower(y, x, 3, 2, "Attacker")
 	{
-		if (TOWER_DEBUG_MODE) cout << "DEBUG || created attacker" << endl;
+		//if (TOWER_DEBUG_MODE) cout << "DEBUG || created attacker" << endl;
 	}
 
 	void Activate();
@@ -94,11 +97,17 @@ private:
 	int cooldown;
 
 public:
-	Battery(int y, int x) : Tower(y, x, 1, 2, "Blocker")
+	Battery(int y, int x) : Tower(y, x, 1, 2, "Battery")
 	{
 		cooldown = 3;
 	}
 
 	void Activate();
 	void UseBattery();
+
+	void Display()
+	{
+		Tower::Display();
+		cout << left << setw(display_spacing) << "cooldown " << cooldown << endl;
+	}
 };

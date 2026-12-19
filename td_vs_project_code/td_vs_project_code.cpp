@@ -36,6 +36,9 @@ int towerMenu[tower_menu_max_height];
 int towerMenuCursorY = 1;
 bool towerMenuCursorActive;
 
+Tower Towers[grid_height][grid_length];
+
+
 const bool MAIN_DEBUG_MODE = true; // "if (MAIN_DEBUG_MODE) "
 
 
@@ -80,6 +83,9 @@ void PrintGame()
 
     for (int i = 0; i < grid_height; i++)
     {
+
+    // print tower menu
+
         cout << right << setw(print_spacing_before_tower_menu);
         if (i - tower_menu_displacement == towerMenuCursorY && towerMenuCursorActive) cout << right << setw(print_spacing_before_tower_menu) << "[";
         else
@@ -99,13 +105,21 @@ void PrintGame()
             cout << right << setw(print_spacing_before_grid);
         }
 
+
+    // print grid
+        
         //if (activeMenu == 1) cout << "[ ";
+        //else cout << "  ";
         for (int j = 0; j < grid_length; j++)
         {
             if (i == gridCursorY && j == gridCursorX && gridCursorActive) cout << gridCursorCharacter << " ";
             else cout << grid[i][j] << " ";
         }
         //if (activeMenu == 1) cout << "]";
+        
+
+    // endl
+
         cout << endl;
     }
 }
@@ -200,8 +214,14 @@ void RunGame()
             }
             break;
 
+        // random debug function key
         case 'r':
-            gridCursorActive = !gridCursorActive;
+            //gridCursorActive = !gridCursorActive;
+            if (Towers[gridCursorY][gridCursorX].TakeDamage())
+            {
+                Towers[gridCursorY][gridCursorX] = Tower();
+                grid[gridCursorY][gridCursorX] = "*";
+            }
             break;
 
         case 'x':
@@ -209,6 +229,21 @@ void RunGame()
             if (activeMenu == 0 && grid[gridCursorY][gridCursorX] == "*")
             {
                 grid[gridCursorY][gridCursorX] = tower_chars[towerMenuCursorY];
+                switch (towerMenuCursorY)
+                {
+                case 1:
+                    Towers[gridCursorY][gridCursorX] = Attacker(gridCursorY, gridCursorX);
+                    break;
+                case 2:
+                    Towers[gridCursorY][gridCursorX] = Shield(gridCursorY, gridCursorX);
+                    break;
+                case 3:
+                    Towers[gridCursorY][gridCursorX] = Battery(gridCursorY, gridCursorX);
+                    break;
+                default:
+                    cout << "ERROR - tower cursor not where it's supposed to be >:|" << endl;
+                    break;
+                }
             }
             //there is no break; here on purpose !!!
 
@@ -233,6 +268,8 @@ void RunGame()
             cout << "gridCursorX: "      << gridCursorX      << endl;
             cout << "towerMenuCursorY: " << towerMenuCursorY << endl;
             cout << "gridCursorActive: " << gridCursorActive << endl;
+            
+            Towers[gridCursorY][gridCursorX].Display();
         }
 
     } while (input != ' ');
@@ -255,8 +292,6 @@ void test1()
 int main()
 {
     RunGame();
-    //InitialTowerInventory();
-    //MakeTowerMenu();
 
     cout << endl << endl << "end" << endl;
 }
