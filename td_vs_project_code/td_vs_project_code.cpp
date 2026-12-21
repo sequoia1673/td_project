@@ -13,7 +13,7 @@
 using namespace std;
 
 
-const string tower_type_strings[] = { " ", "TOWER", "Attacker", "Shield", "Battery" };
+const string tower_type_strings[] = { " ", "TOWERS", "Attacker", "Shield", "Battery" };
 const string tower_chars[] = { "#", "A", "S", "B" };
 
 char input;

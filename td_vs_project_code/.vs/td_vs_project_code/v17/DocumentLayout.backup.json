@@ -44,7 +44,7 @@
               "RelativeDocumentMoniker": "td_vs_project_code.cpp",
               "ToolTip": "D:\\caden\\Repos\\td_project\\td_vs_project_code\\td_vs_project_code.cpp",
               "RelativeToolTip": "td_vs_project_code.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAUAAAAAAAAAA==",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-12-13T18:49:29.49Z",
               "IsPinned": true,
@@ -58,7 +58,7 @@
               "RelativeDocumentMoniker": "tower.cpp",
               "ToolTip": "D:\\caden\\Repos\\td_project\\td_vs_project_code\\tower.cpp",
               "RelativeToolTip": "tower.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAHAAAAAAAAAA==",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAACAAAABAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-12-17T19:31:18.673Z",
               "IsPinned": true,
@@ -72,9 +72,10 @@
               "RelativeDocumentMoniker": "enemy.cpp",
               "ToolTip": "D:\\caden\\Repos\\td_project\\td_vs_project_code\\enemy.cpp",
               "RelativeToolTip": "enemy.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAANAAAAAAAAAA==",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAB8AAABGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-12-19T23:45:25.083Z",
+              "IsPinned": true,
               "EditorCaption": ""
             },
             {
@@ -87,8 +88,7 @@
               "RelativeToolTip": "..\\..\\..\\Downloads\\Champlain\\Season 2.5 (summer)\\S2 - Advanced Programming\\Final Project\\Solution Final Project\\Final Project\\Header.h",
               "ViewState": "AgIAADYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-12-17T19:58:23.079Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-17T19:58:23.079Z"
             },
             {
               "$type": "Document",

@@ -4,14 +4,14 @@
 using namespace std;
 
 
-const bool TOWER_DEBUG_MODE = true; // "if(TOWER_DEBUG_MODE) "
+const bool TOWER_DEBUG_MODE = false; // "if(TOWER_DEBUG_MODE) "
 
 
 class Tower
 {
 private:
-	int xCoord;
 	int yCoord;
+	int xCoord;
 	int hp;
 	int maxhp;
 	int buildCost;
@@ -30,7 +30,7 @@ public:
 		this->name = name;
 		isBuilt = false;
 
-		if(TOWER_DEBUG_MODE) cout << "DEBUG || created tower" << endl;
+		if(TOWER_DEBUG_MODE) cout << "DEBUG || created " << name << " tower" << endl;
 	}
 
 	~Tower()
@@ -39,14 +39,13 @@ public:
 	}
 
 	void ProgressBuilding();
+	void Activate();
 
 	bool TakeDamage()
 	{
 		hp--;
 		return hp <= 0;
 	}
-
-	void Activate() {}
 
 	void Display()
 	{
